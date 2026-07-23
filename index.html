@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Bubu ❤️</title>
+    <!-- Romantic Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;400&family=Great+Vibes&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #fce4ec;
+            --accent-color: #ff80ab;
+            --text-color: #4a4a4a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+            height: 100vh;
+            overflow: hidden; /* Prevent scrolling on login */
+            color: var(--text-color);
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Page Transitions */
+        .screen {
+            display: none;
+            height: 100vh;
+            width: 100%;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .active {
+            display: flex;
+            animation: fadeIn 1.2s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Section 1: Password */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 { font-family: 'Dancing Script', cursive; font-size: 2.5rem; color: white; margin-bottom: 20px; }
+        
+        input {
+            padding: 15px;
+            border-radius: 50px;
+            border: none;
+            outline: none;
+            width: 200px;
+            text-align: center;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .btn {
+            background: white;
+            color: var(--accent-color);
+            padding: 12px 35px;
+            border-radius: 50px;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+
+        /* Section 2: Birthday Wish */
+        .wish-container { max-width: 700px; padding-bottom: 100px; }
+        h1 { font-family: 'Great Vibes', cursive; font-size: 5rem; color: white; margin-bottom: 20px; }
+        .message { font-size: 1.3rem; line-height: 1.8; color: white; margin-bottom: 300px; } /* Margin creates the scroll effect */
+
+        /* Section 3: Gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            max-width: 800px;
+            padding: 20px;
+        }
+
+        .photo-frame {
+            background: white;
+            padding: 10px 10px 40px 10px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            transform: rotate(var(--r));
+            transition: 0.4s;
+        }
+
+        .photo-frame:hover { transform: rotate(0deg) scale(1.1); z-index: 10; }
+
+        .photo-frame img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        /* Floating Hearts Animation */
+        .heart {
+            position: fixed;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 24px;
+            pointer-events: none;
+            z-index: 999;
+            animation: floatUp 4s linear forwards;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) translateX(0); opacity: 1; }
+            100% { transform: translateY(-10vh) translateX(50px); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SCREEN 1: PASSWORD -->
+    <div id="screen1" class="screen active">
+        <div class="glass-card">
+            <h2>Waiting for you...</h2>
+            <input type="password" id="passInput" placeholder="Password: 1312">
+            <br>
+            <button class="btn" onclick="checkPassword()">Open My Heart</button>
+            <p id="error" style="color: #fff; margin-top: 10px; font-size: 0.8rem; display: none;">Oops! Check the code again, bubu.</p>
+        </div>
+    </div>
+
+    <!-- SCREEN 2: THE WISH -->
+    <div id="screen2" class="screen" style="background: rgba(0,0,0,0.1);">
+        <div class="wish-container">
+            <h1>Happy Birthday bubu</h1>
+            <div class="message">
+                <p>To my favorite person in the entire world,</p>
+                <br>
+                <p>On this special day, I want you to know how much you mean to me. You are the light in my darkest days and the smile I always look for.</p>
+                <br>
+                <p>May your day be as beautiful as your soul...</p>
+                <br>
+                <p><i>(Keep scrolling down for a surprise)</i></p>
+                
+                <div style="height: 400px;"></div> <!-- Spacer to force scrolling -->
+                
+                <button class="btn" onclick="showScreen(3)">See Our Memories ❤️</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCREEN 3: PHOTO GALLERY -->
+    <div id="screen3" class="screen">
+        <h2 style="margin-bottom: 30px; font-family: 'Great Vibes'; font-size: 3rem; color: white;">Our Beautiful Moments</h2>
+        <div class="gallery-grid">
+            <!-- FIXED PHOTO LINKS -->
+            <div class="photo-frame" style="--r: -3deg;">
+                <img src="1.jpeg" alt="Our Memory">
+            </div>
+            <div class="photo-frame" style="--r: 2deg;">
+                <img src="2.jpeg" alt="Our Memory">
+            </div>
+            <div class="photo-frame" style="--r: -2deg;">
+                <img src="3.jpeg" alt="Our Memory">
+            </div>
+            <div class="photo-frame" style="--r: 4deg;">
+                <img src="4.jpeg" alt="Our Memory">
+            </div>
+        </div>
+        <h3 style="font-family: 'Dancing Script'; color: white; font-size: 2.5rem; margin-top: 40px;">I Love You To The Moon And Back! 🌙</h3>
+    </div>
+
+    <script>
+        // Check password
+        function checkPassword() {
+            const pass = document.getElementById('passInput').value;
+            if (pass === "1312") {
+                showScreen(2);
+                document.body.style.overflow = "auto"; // Enable scrolling
+                startHearts(); // Start the gesture
+            } else {
+                document.getElementById('error').style.display = 'block';
+            }
+        }
+
+        // Navigate between screens
+        function showScreen(num) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById('screen' + num).classList.add('active');
+            window.scrollTo(0,0);
+        }
+
+        // Cute Gesture: Floating Hearts
+        function startHearts() {
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerHTML = '❤️';
+                heart.style.left = Math.random() * 100 + "vw";
+                heart.style.fontSize = (Math.random() * 20 + 20) + "px";
+                heart.style.animationDuration = (Math.random() * 2 + 3) + "s";
+                document.body.appendChild(heart);
+
+                setTimeout(() => { heart.remove(); }, 4000);
+            }, 300);
+        }
+
+        // Enter key support
+        document.getElementById('passInput').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') checkPassword();
+        });
+    </script>
+</body>
+</html>
